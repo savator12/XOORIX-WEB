@@ -19,22 +19,32 @@ $(document).ready(function(){
         }
     });
 
-    const counters = document.querySelectorAll('.counter');
-    const speed = 120;
-    counters.forEach(counter => {
-	const updateCount = () => {
-		const target = +counter.getAttribute('data-target');
-		const count = +counter.innerText;
-		const inc = target / speed;
-		if (count < target) {
-			counter.innerText = count + inc;
-			setTimeout(updateCount, 1);
-		} else {
-			counter.innerText = target;
-		}
-	};
-	  updateCount();
-   });
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 60;
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target') || 0;
+            const suffix = counter.getAttribute('data-display-suffix') || '';
+            let current = 0;
+            const inc = Math.max(1, Math.ceil(target / speed));
+            
+            const updateCount = () => {
+                current += inc;
+                if (current < target) {
+                    counter.innerText = current + suffix;
+                    setTimeout(updateCount, 20);
+                } else {
+                    counter.innerText = target + suffix;
+                }
+            };
+            updateCount();
+        });
+    }
+
+    animateCounters();
+    document.addEventListener('xoorix:data-loaded', function() {
+        animateCounters();
+    });
 
    (function ($) {
     "use strict";

@@ -1355,3 +1355,229 @@ body{
             width: 100%;
         }
 }
+
+/* ==========================================================================
+   XOORIX Custom Styles & Dynamic Component Enhancements
+   ========================================================================== */
+
+.xoorix-logo {
+    max-height: 42px;
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.xoorix-logo:hover {
+    transform: scale(1.05);
+}
+
+.xoorix-sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    font-size: 1.2rem;
+    color: #008b9e;
+    margin-bottom: 1.5rem;
+}
+
+.badge-cyan {
+    background: #00e5ff;
+    color: #021a32;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    box-shadow: 0 2px 8px rgba(0, 229, 255, 0.4);
+}
+
+.xoorix-service-card {
+    background: #fff;
+    border-radius: 12px;
+    border-top: 3px solid #00e5ff !important;
+    box-shadow: 0 4px 15px rgba(0, 46, 95, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.xoorix-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.25);
+}
+
+.xoorix-team-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    height: 100%;
+}
+
+.xoorix-team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 46, 95, 0.15);
+}
+
+.xoorix-team-card .image {
+    height: 240px;
+    overflow: hidden;
+    background: #07192f;
+}
+
+.xoorix-team-card .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease;
+}
+
+.xoorix-team-card:hover .image img {
+    transform: scale(1.08);
+}
+
+.xoorix-team-card .info {
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.xoorix-team-card .info h3 {
+    font-size: 2rem;
+    color: #002e5f;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.xoorix-team-card .info span {
+    font-size: 1.3rem;
+    color: #008b9e;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.xoorix-bio {
+    font-size: 1.2rem !important;
+    color: #666 !important;
+    line-height: 1.5;
+    margin-bottom: 1.5rem !important;
+    text-transform: none;
+    min-height: 55px;
+}
+
+.xoorix-team-card .icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.xoorix-team-card .icons a {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #f0f8ff;
+    color: #002e5f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.2s ease;
+}
+
+.xoorix-team-card .icons a:hover {
+    background: #002e5f;
+    color: #00e5ff;
+    transform: translateY(-2px);
+}
+
+/* Blog Cards */
+.xoorix-blog-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.xoorix-blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 46, 95, 0.12);
+}
+
+.blog-img-wrapper {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.blog-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.xoorix-blog-card:hover .blog-img-wrapper img {
+    transform: scale(1.06);
+}
+
+.xoorix-blog-card .card-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #002e5f;
+    line-height: 1.4;
+    text-transform: none;
+}
+
+.xoorix-blog-card .card-text {
+    font-size: 1.3rem;
+    color: #666;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+.btn-outline-cyan {
+    border: 1px solid #002e5f;
+    color: #002e5f;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-cyan:hover {
+    background: #002e5f;
+    color: #00e5ff;
+    border-color: #002e5f;
+}
+
+/* Office hours table */
+.xoorix-hours-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.3rem;
+    color: #ddd;
+}
+
+.xoorix-hours-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+}
+
+.xoorix-hours-list li span.highlight {
+    color: #00e5ff;
+}

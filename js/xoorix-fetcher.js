@@ -52,7 +52,7 @@
     if (data.company) {
       document.title = `${data.company.name} - ${data.company.tagline}`;
       
-      const logoImgs = document.querySelectorAll('.xoorix-logo');
+      const logoImgs = document.querySelectorAll('.xoorix-logo, .xoorix-hero-logo');
       logoImgs.forEach(img => {
         img.src = data.company.logoUrl || './images/xoorix/logo.png';
         img.alt = `${data.company.name} Logo`;
@@ -60,7 +60,9 @@
 
       const brandNames = document.querySelectorAll('.xoorix-brand-name');
       brandNames.forEach(el => {
-        el.textContent = data.company.name;
+        if (!el.querySelector('img')) {
+          el.textContent = data.company.name;
+        }
       });
 
       const taglines = document.querySelectorAll('.xoorix-tagline');
@@ -101,15 +103,15 @@
     // 4. Services
     const servicesContainer = document.getElementById('xoorix-services-container');
     if (servicesContainer && Array.isArray(data.services)) {
-      servicesContainer.innerHTML = data.services.map((service, index) => {
-        const colClasses = ['one', 'two', 'three', 'four', 'five', 'six'];
-        const colClass = colClasses[index % colClasses.length];
+      servicesContainer.innerHTML = data.services.map((service) => {
         return `
           <div class="col-lg-3 col-sm-6 mb-4">
-            <div class="item xoorix-service-card">
-              <span class="icon feature_box_col_${colClass}"><i class="fa ${service.icon}"></i></span>
-              <h6>${service.title}</h6>
-              <p>${service.description}</p>
+            <div class="xoorix-service-card text-center">
+              <div class="xoorix-service-icon-wrapper">
+                <i class="fa ${service.icon}"></i>
+              </div>
+              <h6 class="xoorix-service-title">${service.title}</h6>
+              <p class="xoorix-service-desc">${service.description}</p>
             </div>
           </div>
         `;

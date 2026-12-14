@@ -1,0 +1,11 @@
+# This is a static HTML site (not Next.js). Settings here override the
+# project's UI build settings, which pointed at a Next.js build.
+[build]
+  # Copy only the public static assets into dist/ so server-side files
+  # (PHP mailers, composer vendor code, scripts) are never published.
+  command = "rm -rf dist && mkdir -p dist && cp -r index.html careers.html css js images lib data dist/"
+  publish = "dist"
+
+[build.environment]
+  # Skip the Next.js runtime that was enabled for this project.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
